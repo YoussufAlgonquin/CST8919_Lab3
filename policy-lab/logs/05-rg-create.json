@@ -1,0 +1,11 @@
+{
+  "id": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab",
+  "location": "canadacentral",
+  "managedBy": null,
+  "name": "rg-policy-lab",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": null,
+  "type": "Microsoft.Resources/resourceGroups"
+}

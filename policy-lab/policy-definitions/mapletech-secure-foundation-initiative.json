@@ -1,0 +1,24 @@
+{
+  "properties": {
+    "displayName": "MapleTech Secure Foundation",
+    "policyType": "Custom",
+    "description": "Groups the MapleTech Solutions governance guardrails: region lockdown, mandatory ProjectName tagging, and no public IP addresses.",
+    "metadata": {
+      "category": "Security"
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "OnlyCanadaCentralRef",
+        "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Only-CanadaCentral"
+      },
+      {
+        "policyDefinitionReferenceId": "RequireProjectNameTagRef",
+        "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Require-ProjectName-Tag"
+      },
+      {
+        "policyDefinitionReferenceId": "DenyPublicIpRef",
+        "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Deny-Public-IP"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+=== TEST 2: Storage account WITHOUT ProjectName tag (expect DENY) ===
+ERROR: (RequestDisallowedByPolicy) Resource 'mapletechstg12531' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"MapleTech Secure Foundation","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab/providers/Microsoft.Authorization/policyAssignments/mapletech-secure-foundation-assignment"},"policyDefinition":{"name":"Require-ProjectName-Tag","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Require-ProjectName-Tag","version":"1.0.0"},"policySetDefinition":{"name":"MapleTech Secure Foundation","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policySetDefinitions/MapleTechSecureFoundation","version":"1.0.0"}}]'.
+Code: RequestDisallowedByPolicy
+Message: Resource 'mapletechstg12531' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"MapleTech Secure Foundation","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab/providers/Microsoft.Authorization/policyAssignments/mapletech-secure-foundation-assignment"},"policyDefinition":{"name":"Require-ProjectName-Tag","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Require-ProjectName-Tag","version":"1.0.0"},"policySetDefinition":{"name":"MapleTech Secure Foundation","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policySetDefinitions/MapleTechSecureFoundation","version":"1.0.0"}}]'.
+Target: mapletechstg12531
+Additional Information:Type: PolicyViolation
+Info: {
+    "evaluationDetails": {
+        "evaluatedExpressions": [
+            {
+                "result": "True",
+                "expressionKind": "Field",
+                "expression": "tags[ProjectName]",
+                "path": "tags[ProjectName]",
+                "targetValue": "false",
+                "operator": "Exists"
+            }
+        ]
+    },
+    "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Require-ProjectName-Tag",
+    "policySetDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policySetDefinitions/MapleTechSecureFoundation",
+    "policyDefinitionReferenceId": "RequireProjectNameTagRef",
+    "policySetDefinitionName": "MapleTechSecureFoundation",
+    "policySetDefinitionDisplayName": "MapleTech Secure Foundation",
+    "policySetDefinitionVersion": "1.0.0",
+    "policyDefinitionName": "Require-ProjectName-Tag",
+    "policyDefinitionDisplayName": "Require-ProjectName-Tag",
+    "policyDefinitionVersion": "1.0.0",
+    "policyDefinitionEffect": "deny",
+    "policyAssignmentId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab/providers/Microsoft.Authorization/policyAssignments/mapletech-secure-foundation-assignment",
+    "policyAssignmentName": "mapletech-secure-foundation-assignment",
+    "policyAssignmentDisplayName": "MapleTech Secure Foundation",
+    "policyAssignmentScope": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab",
+    "policyAssignmentParameters": {},
+    "policyExemptionIds": [],
+    "policyEnrollmentIds": []
+}

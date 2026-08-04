@@ -1,0 +1,67 @@
+=== Isolated test assignment: Only-CanadaCentral with allowedLocation=canadaeast ===
+{
+  "definitionVersion": "1.*.*",
+  "displayName": "TEST-ONLY: region lockdown isolated check",
+  "enforcementMode": "Default",
+  "id": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab/providers/Microsoft.Authorization/policyAssignments/test-region-lockdown-isolated",
+  "metadata": {
+    "createdBy": "b63eb40e-546c-4a73-aa66-e8ffe73baa80",
+    "createdOn": "2026-08-04T02:38:58.0189283Z",
+    "updatedBy": null,
+    "updatedOn": null
+  },
+  "name": "test-region-lockdown-isolated",
+  "parameters": {
+    "allowedLocation": {
+      "value": "canadaeast"
+    }
+  },
+  "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Only-CanadaCentral",
+  "resourceGroup": "rg-policy-lab",
+  "scope": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab",
+  "systemData": {
+    "createdAt": "2026-08-04T02:38:57.9973874Z",
+    "createdBy": "hich0005@algonquinlive.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-08-04T02:38:57.9973874Z",
+    "lastModifiedBy": "hich0005@algonquinlive.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policyAssignments"
+}
+assign exit:0
+=== TEST 1: Storage account in Canada Central, while isolated policy requires Canada East (expect DENY) ===
+ERROR: (RequestDisallowedByPolicy) Resource 'mapletechreg28420' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"TEST-ONLY: region lockdown isolated check","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab/providers/Microsoft.Authorization/policyAssignments/test-region-lockdown-isolated"},"policyDefinition":{"name":"Only-CanadaCentral","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Only-CanadaCentral","version":"1.0.0"}}]'.
+Code: RequestDisallowedByPolicy
+Message: Resource 'mapletechreg28420' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"TEST-ONLY: region lockdown isolated check","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab/providers/Microsoft.Authorization/policyAssignments/test-region-lockdown-isolated"},"policyDefinition":{"name":"Only-CanadaCentral","id":"/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Only-CanadaCentral","version":"1.0.0"}}]'.
+Target: mapletechreg28420
+Additional Information:Type: PolicyViolation
+Info: {
+    "evaluationDetails": {
+        "evaluatedExpressions": [
+            {
+                "result": "False",
+                "expressionKind": "Field",
+                "expression": "location",
+                "path": "location",
+                "expressionValue": "canadacentral",
+                "targetValue": "canadaeast",
+                "operator": "Equals"
+            }
+        ]
+    },
+    "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Only-CanadaCentral",
+    "policyDefinitionName": "Only-CanadaCentral",
+    "policyDefinitionDisplayName": "Only-CanadaCentral",
+    "policyDefinitionVersion": "1.0.0",
+    "policyDefinitionEffect": "deny",
+    "policyAssignmentId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab/providers/Microsoft.Authorization/policyAssignments/test-region-lockdown-isolated",
+    "policyAssignmentName": "test-region-lockdown-isolated",
+    "policyAssignmentDisplayName": "TEST-ONLY: region lockdown isolated check",
+    "policyAssignmentScope": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab",
+    "policyAssignmentParameters": {
+        "allowedLocation": "canadaeast"
+    },
+    "policyExemptionIds": [],
+    "policyEnrollmentIds": []
+}

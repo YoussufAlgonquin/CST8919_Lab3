@@ -1,0 +1,42 @@
+{
+  "description": "Groups the MapleTech Solutions governance guardrails: region lockdown, mandatory ProjectName tagging, and no public IP addresses.",
+  "displayName": "MapleTech Secure Foundation",
+  "id": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policySetDefinitions/MapleTechSecureFoundation",
+  "metadata": {
+    "category": "Security",
+    "createdBy": "b63eb40e-546c-4a73-aa66-e8ffe73baa80",
+    "createdOn": "2026-08-04T02:34:48.0119441Z"
+  },
+  "name": "MapleTechSecureFoundation",
+  "policyDefinitions": [
+    {
+      "definitionVersion": "1.*.*",
+      "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Only-CanadaCentral",
+      "policyDefinitionReferenceId": "OnlyCanadaCentralRef"
+    },
+    {
+      "definitionVersion": "1.*.*",
+      "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Require-ProjectName-Tag",
+      "policyDefinitionReferenceId": "RequireProjectNameTagRef"
+    },
+    {
+      "definitionVersion": "1.*.*",
+      "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Deny-Public-IP",
+      "policyDefinitionReferenceId": "DenyPublicIpRef"
+    }
+  ],
+  "policyType": "Custom",
+  "systemData": {
+    "createdAt": "2026-08-04T02:34:47.9793882Z",
+    "createdBy": "hich0005@algonquinlive.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-08-04T02:34:47.9793882Z",
+    "lastModifiedBy": "hich0005@algonquinlive.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policySetDefinitions",
+  "version": "1.0.0",
+  "versions": [
+    "1.0.0"
+  ]
+}

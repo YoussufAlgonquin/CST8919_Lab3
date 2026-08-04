@@ -1,0 +1,48 @@
+{
+  "description": "Denies any resource that is not being deployed in the Canada Central region.",
+  "displayName": "Only-CanadaCentral",
+  "id": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Only-CanadaCentral",
+  "metadata": {
+    "createdBy": "b63eb40e-546c-4a73-aa66-e8ffe73baa80",
+    "createdOn": "2026-08-04T02:33:49.5006662Z",
+    "updatedBy": null,
+    "updatedOn": null
+  },
+  "mode": "Indexed",
+  "name": "Only-CanadaCentral",
+  "parameters": {
+    "allowedLocation": {
+      "defaultValue": "canadacentral",
+      "metadata": {
+        "description": "The only location resources are allowed to be deployed to.",
+        "displayName": "Allowed location"
+      },
+      "type": "String"
+    }
+  },
+  "policyRule": {
+    "if": {
+      "not": {
+        "equals": "[parameters('allowedLocation')]",
+        "field": "location"
+      }
+    },
+    "then": {
+      "effect": "deny"
+    }
+  },
+  "policyType": "Custom",
+  "systemData": {
+    "createdAt": "2026-08-04T02:33:49.4802988Z",
+    "createdBy": "hich0005@algonquinlive.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-08-04T02:33:49.4802988Z",
+    "lastModifiedBy": "hich0005@algonquinlive.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policyDefinitions",
+  "version": "1.0.0",
+  "versions": [
+    "1.0.0"
+  ]
+}

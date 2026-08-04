@@ -1,0 +1,46 @@
+{
+  "description": "Requires all resources to include a ProjectName tag.",
+  "displayName": "Require-ProjectName-Tag",
+  "id": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policyDefinitions/Require-ProjectName-Tag",
+  "metadata": {
+    "createdBy": "b63eb40e-546c-4a73-aa66-e8ffe73baa80",
+    "createdOn": "2026-08-04T02:34:01.264611Z",
+    "updatedBy": null,
+    "updatedOn": null
+  },
+  "mode": "Indexed",
+  "name": "Require-ProjectName-Tag",
+  "parameters": {
+    "tagName": {
+      "defaultValue": "ProjectName",
+      "metadata": {
+        "description": "Name of the tag, such as 'ProjectName'",
+        "displayName": "Tag Name"
+      },
+      "type": "String"
+    }
+  },
+  "policyRule": {
+    "if": {
+      "exists": "false",
+      "field": "[concat('tags[', parameters('tagName'), ']')]"
+    },
+    "then": {
+      "effect": "deny"
+    }
+  },
+  "policyType": "Custom",
+  "systemData": {
+    "createdAt": "2026-08-04T02:34:01.2543783Z",
+    "createdBy": "hich0005@algonquinlive.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-08-04T02:34:01.2543783Z",
+    "lastModifiedBy": "hich0005@algonquinlive.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policyDefinitions",
+  "version": "1.0.0",
+  "versions": [
+    "1.0.0"
+  ]
+}

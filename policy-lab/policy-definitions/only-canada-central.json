@@ -1,0 +1,29 @@
+{
+  "properties": {
+    "displayName": "Only-CanadaCentral",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Denies any resource that is not being deployed in the Canada Central region.",
+    "parameters": {
+      "allowedLocation": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Allowed location",
+          "description": "The only location resources are allowed to be deployed to."
+        },
+        "defaultValue": "canadacentral"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "not": {
+          "field": "location",
+          "equals": "[parameters('allowedLocation')]"
+        }
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

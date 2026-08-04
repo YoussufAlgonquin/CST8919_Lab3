@@ -1,0 +1,25 @@
+{
+  "definitionVersion": "1.*.*",
+  "displayName": "MapleTech Secure Foundation",
+  "enforcementMode": "Default",
+  "id": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab/providers/Microsoft.Authorization/policyAssignments/mapletech-secure-foundation-assignment",
+  "metadata": {
+    "createdBy": "b63eb40e-546c-4a73-aa66-e8ffe73baa80",
+    "createdOn": "2026-08-04T02:35:38.8399453Z",
+    "updatedBy": null,
+    "updatedOn": null
+  },
+  "name": "mapletech-secure-foundation-assignment",
+  "policyDefinitionId": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/providers/Microsoft.Authorization/policySetDefinitions/MapleTechSecureFoundation",
+  "resourceGroup": "rg-policy-lab",
+  "scope": "/subscriptions/98fe3316-7082-4299-bd73-cc87fb355015/resourceGroups/rg-policy-lab",
+  "systemData": {
+    "createdAt": "2026-08-04T02:35:38.8083892Z",
+    "createdBy": "hich0005@algonquinlive.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-08-04T02:35:38.8083892Z",
+    "lastModifiedBy": "hich0005@algonquinlive.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policyAssignments"
+}
